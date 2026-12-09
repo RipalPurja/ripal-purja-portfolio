@@ -51,28 +51,6 @@ Flutter Developer with 5+ years of total experience in mobile and web applicatio
 - Used Firebase services, including Realtime Database, push notifications, authentication, Crashlytics, Remote Config, Dynamic Links and Storage.
 - Developed custom media players, video calling (Agora and Zoom), ad monetization (Unity Ads, Google Ads, AppLovin) and custom calendar modules.
 
-## Projects
-
-### Ignite Comps — Online Competition Platform
-*Flutter Web, Next.js, Firebase* — https://www.ignitecomps.co.uk/
-
-Developed the complete website for a London-based client in Flutter Web and deployed it live on Firebase Hosting. Migrated the entire project from Flutter Web to Next.js at the client's request, using Cursor AI to accelerate the conversion.
-
-### EcoFuel — EV Charging App
-*Flutter* — https://play.google.com/store/apps/details?id=com.jbmgroup.ecofuel
-
-Independently developed the complete application, from planning to release. Enables users to locate nearby charging stations, check availability and book charging slots.
-
-### Logout — Affiliate Marketing Chat App
-*Flutter* — https://play.google.com/store/apps/details?id=com.logout.logout
-
-Independently developed the complete chat application designed for affiliate marketing. Published on the Google Play Store.
-
-### Offto — Travel Social App
-*Flutter* — https://play.google.com/store/apps/details?id=com.agrellotech.offto
-
-Developed the initial version of a travel platform combining a social network, hotel booking, holiday packages and adventure activity booking.
-
 ## Education
 
 - **Master of Computer Applications (MCA)** — Marwadi University, Rajkot, Gujarat (2019 – 2021) | CGPA: 7.46
