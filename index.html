@@ -330,6 +330,8 @@ kbd{font-family:var(--font-mono);font-size:.78em;padding:.15em .5em;border:1px s
 .section h2{font-family:var(--font-display);font-size:var(--step-3);font-weight:650;line-height:1;letter-spacing:-.035em;font-variation-settings:"wdth" 92,"opsz" 96}
 .section h2 em,.contact-title em{font-family:var(--font-serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--accent);padding-right:.04em}
 .section-sub{max-width:64ch;color:var(--muted);font-size:1.06rem}
+#work .section-head{max-width:none}
+@media (min-width:721px){#work .section-head h2{white-space:nowrap;text-wrap:nowrap}}
 /* About bento */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .b-card{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0;transition:border-color .3s}
@@ -902,7 +904,7 @@ a.c-value:hover{color:var(--accent)}
 <section class="section container" id="work">
   <header class="section-head" data-reveal>
     <span class="eyebrow mono">Key projects · 4 featured</span>
-    <h2>Apps &amp; web I've <em>built and shipped</em>.</h2>
+    <h2>Mobile apps I've <em>built and shipped</em>.</h2>
     <p class="section-sub">An online competition platform, an EV charging app, a social chat app and a travel platform — each one taken from planning to a live release.</p>
   </header>
   <div class="work-grid">
