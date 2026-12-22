@@ -91,7 +91,6 @@ kbd{font-family:var(--font-mono);font-size:.78em;padding:.15em .5em;border:1px s
 .glass{background:var(--surface);border:1px solid var(--line)}
 .tag{display:inline-flex;align-items:center;gap:.45em;padding:.3em .8em;border-radius:99px;border:1px solid var(--line);font-size:.8rem;font-weight:500;color:var(--muted);white-space:nowrap}
 .tag-tone{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 45%,transparent);background:color-mix(in srgb,var(--tone) 10%,transparent)}
-.tag-ai{color:var(--ai);border-color:color-mix(in srgb,var(--ai) 45%,transparent);background:color-mix(in srgb,var(--ai) 10%,transparent)}
 .tag-live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips li{padding:.28em .7em;border-radius:8px;background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid var(--line);font-size:.78rem;font-family:var(--font-mono);color:var(--muted)}
@@ -383,7 +382,7 @@ kbd{font-family:var(--font-mono);font-size:.78em;padding:.15em .5em;border:1px s
 .project-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
 .project-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .project-idx{font-size:.8rem;color:var(--muted);margin-right:6px}
-.project h3,.ai-card h3{font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:.95;font-variation-settings:"wdth" 88,"opsz" 96;margin-top:4px}
+.project h3{font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:.95;font-variation-settings:"wdth" 88,"opsz" 96;margin-top:4px}
 .project-kind{font-family:var(--font-serif);font-style:italic;font-size:1.3rem;color:var(--muted);margin-top:-6px}
 .project-lead{font-size:1.04rem;max-width:58ch}
 .points{display:grid;gap:9px}
@@ -423,72 +422,7 @@ kbd{font-family:var(--font-mono);font-size:.78em;padding:.15em .5em;border:1px s
   .projects .project:not(.active) .project-inner{opacity:.42;transform:scale(.975)}
   .projects .project.active .project-inner{border-color:color-mix(in srgb,var(--tone) 50%,var(--line))}
 }
-/* AI section */
-.ai-card{--tone:var(--ai);padding:40px;border-radius:30px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-:root[data-theme="light"] .ai-card{background:radial-gradient(800px circle at 100% 0%,rgba(255,182,72,.16),transparent 60%),#fff}
-.ai-card + .ai-card{margin-top:24px}
-.ai-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.ai-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
-.sched{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;background:var(--bg-2);border:1px solid var(--line);min-width:0}
-:root[data-theme="light"] .sched,:root[data-theme="light"] .reel{background:#F4F6FC}
-.sched-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sched-head p{font-size:.76rem;color:var(--muted)}
-.sched-status{padding:4px 11px;border-radius:99px;font-size:.76rem;font-weight:600;font-family:var(--font-mono)}
-.sched-status.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
-.sched-status.bad{color:var(--accent);background:var(--accent-soft)}
-.sched-rules{display:flex;flex-wrap:wrap;gap:8px}
-.rule{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface-solid);font-size:.86rem;transition:border-color .3s,background-color .3s}
-.rule::before{content:"+";font-family:var(--font-mono);color:var(--ai);font-weight:700}
-.rule[aria-pressed="true"]{border-color:var(--ai);background:color-mix(in srgb,var(--ai) 14%,var(--surface-solid))}
-.rule[aria-pressed="true"]::before{content:"✓"}
-.rule:hover{border-color:color-mix(in srgb,var(--ai) 60%,var(--line))}
-.sched-grid{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));gap:6px;font-family:var(--font-mono);font-size:.76rem}
-.sched-grid .hd{color:var(--muted);text-align:center;padding-bottom:2px}
-.sched-grid .sl{color:var(--muted);display:flex;align-items:center}
-.cell{height:36px;display:grid;place-items:center;border-radius:9px;border:1px dashed var(--line);color:var(--muted);padding:0 4px;text-align:center}
-.cell.m{border:1px solid color-mix(in srgb,var(--ai) 45%,transparent);background:color-mix(in srgb,var(--ai) 15%,var(--surface-solid));color:var(--text);font-weight:600}
-.cell.x{border-style:solid;background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text) 9%,transparent) 6px 7px)}
-.cell.bad{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
-.cell.pop{animation:popCell .45s var(--ease) both;animation-delay:var(--d,0ms)}
-@keyframes popCell{from{opacity:0;transform:scale(.75)}}
-.sched-log{min-height:92px;padding:12px 14px;border-radius:14px;background:var(--surface-solid);border:1px solid var(--line);font-size:.74rem;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
-.sched-log .lg{animation:logIn .4s var(--ease) both;animation-delay:var(--d,0ms)}
-.sched-log .lg b{color:var(--text);font-weight:600}
-.sched-log .lg .okc{color:var(--ok)}
-.sched-log .lg .acc{color:var(--ai)}
 @keyframes logIn{from{opacity:0;translate:-6px 0}}
-.sched-fix{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft);font-size:.88rem}
-.sched-note{font-size:.74rem}
-.pipeline{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:32px}
-.pipeline li{counter-increment:step;position:relative;display:grid;gap:3px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface-solid)}
-.pipeline li::before{content:counter(step,decimal-leading-zero);font-family:var(--font-mono);font-size:.7rem;color:var(--ai)}
-.pipeline li::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--ai);opacity:0;animation:node 7.2s ease-in-out infinite;pointer-events:none}
-.pipeline b{font-size:.92rem}
-.pipeline small{font-size:.76rem;color:var(--muted);line-height:1.35}
-.pipeline li:nth-child(2)::after{animation-delay:.9s}.pipeline li:nth-child(3)::after{animation-delay:1.8s}.pipeline li:nth-child(4)::after{animation-delay:2.7s}.pipeline li:nth-child(5)::after{animation-delay:3.6s}.pipeline li:nth-child(6)::after{animation-delay:4.5s}
-@keyframes node{0%,18%,100%{opacity:0}6%,12%{opacity:1}}
-.reel{position:relative;display:grid;gap:12px;padding:20px;border-radius:22px;background:var(--bg-2);border:1px solid var(--line)}
-.reel-script{isolation:isolate;padding:14px 16px;border-radius:14px;background:var(--surface-solid);border:1px solid var(--line);font-size:.78rem;display:grid;gap:4px}
-.reel-script b{color:var(--muted);font-weight:500;font-size:.7rem;letter-spacing:.08em}
-.reel-line{position:relative;padding:2px 6px;border-radius:6px}
-.reel-line::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--ai) 22%,transparent);opacity:0;animation:lineHi 6s ease-in-out infinite}
-.reel-line.l2::before{animation-delay:2s}.reel-line.l3::before{animation-delay:4s}
-@keyframes lineHi{0%,30%,100%{opacity:0}5%,25%{opacity:1}}
-.reel-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.frame{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--surface-solid);border:1px solid var(--line)}
-.frame::before{content:"";position:absolute;inset:0;opacity:0;animation:develop 6s ease-in-out infinite}
-.frame span{position:absolute;left:7px;bottom:6px;z-index:1;font-family:var(--font-mono);font-size:.64rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.f1::before{background:radial-gradient(circle at 70% 70%,#FFE29A 0 12%,transparent 13%),linear-gradient(#FF9A5A,#FF5F6D 60%,#6B2E5E)}
-.f2::before{background:linear-gradient(transparent 62%,#0E2A1E 62%),repeating-linear-gradient(90deg,#14532D 0 14%,#1E7A4C 14% 22%,transparent 22% 26%),linear-gradient(#77D9A9,#2A9E6B);animation-delay:2s}
-.f3::before{background:radial-gradient(circle at 30% 40%,#FFF4D6 0 10%,transparent 11%),linear-gradient(135deg,#F6D365,#FDA085);animation-delay:4s}
-@keyframes develop{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
-.reel-audio{display:flex;align-items:center;gap:3px;height:34px;padding:0 10px;border-radius:10px;background:var(--surface-solid);border:1px solid var(--line)}
-.reel-audio i{flex:1;height:80%;border-radius:2px;background:var(--ai);opacity:.75;transform:scaleY(.35);animation:eq 1.1s ease-in-out infinite alternate}
-.reel-audio i:nth-child(3n){animation-delay:-.3s}.reel-audio i:nth-child(3n+1){animation-delay:-.6s}.reel-audio i:nth-child(4n){animation-delay:-.9s;animation-duration:.8s}
-@keyframes eq{to{transform:scaleY(1)}}
-.reel-out{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:8px 14px 8px 8px;border-radius:99px;background:var(--text);color:var(--bg);font-size:.78rem}
-.play{width:24px;height:24px;border-radius:50%;background:var(--accent);position:relative;flex:none}
-.play::after{content:"";position:absolute;left:9px;top:7px;border-left:8px solid var(--on-accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
 /* Timeline */
 .timeline{position:relative;padding-left:46px;display:grid;gap:26px}
 .tl-line{position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:2px;overflow:hidden}
@@ -620,7 +554,6 @@ a.c-value:hover{color:var(--accent)}
   .avatar:active{transform:scale(1.06) rotate(-3deg)}
   .b-skill:active .b-ico{transform:rotate(-8deg) scale(1.06)}
   .store-btn:active{transform:translateY(-2px);box-shadow:0 12px 26px -14px var(--text)}
-  .rule:active{border-color:color-mix(in srgb,var(--ai) 60%,var(--line))}
   .tl-projects a:active{border-color:var(--accent);color:var(--accent)}
   .skill:active{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
   .sp-list a:active{border-color:var(--tone,var(--accent));transform:translateX(3px)}
@@ -662,8 +595,6 @@ a.c-value:hover{color:var(--accent)}
   .projects .project-inner{transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .4s}
   .projects .project:not(.active) .project-inner{opacity:.55;transform:scale(.985)}
   .projects .project.active .project-inner{border-color:color-mix(in srgb,var(--tone) 50%,var(--line))}
-  .ai-grid{grid-template-columns:1fr}
-  .ai-card{padding:28px}
   .tl-item{grid-template-columns:1fr;gap:10px}
   .tl-when{grid-auto-flow:column;justify-content:start;gap:12px;padding-top:0}
   .skills{grid-template-columns:minmax(0,1fr)}
@@ -690,9 +621,6 @@ a.c-value:hover{color:var(--accent)}
   .awards{grid-template-columns:1fr}
   .section{padding-top:80px}
   .project-inner,.project:nth-child(even) .project-inner{padding:24px 20px;border-radius:26px}
-  .ai-card{padding:22px 18px;border-radius:26px}
-  .sched{padding:14px}
-  .sched-grid{grid-template-columns:44px repeat(3,minmax(0,1fr));font-size:.7rem}
   .device-stage{padding:10px 26px}
   .fc-2{right:-2%}.fc-3{left:-2%}
   .name{margin-top:22px}
@@ -766,7 +694,6 @@ a.c-value:hover{color:var(--accent)}
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#work">Projects</a></li>
-      <li><a href="#ai">AI</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -786,11 +713,10 @@ a.c-value:hover{color:var(--accent)}
   <ul>
     <li style="--i:0"><a href="#about">About</a></li>
     <li style="--i:1"><a href="#work">Projects</a></li>
-    <li style="--i:2"><a href="#ai">AI projects</a></li>
-    <li style="--i:3"><a href="#experience">Experience</a></li>
-    <li style="--i:4"><a href="#skills">Skills</a></li>
-    <li style="--i:5"><a href="#highlights">Highlights</a></li>
-    <li style="--i:6"><a href="#contact">Contact</a></li>
+    <li style="--i:2"><a href="#experience">Experience</a></li>
+    <li style="--i:3"><a href="#skills">Skills</a></li>
+    <li style="--i:4"><a href="#highlights">Highlights</a></li>
+    <li style="--i:5"><a href="#contact">Contact</a></li>
   </ul>
   <div class="mobile-menu-foot">
     <button class="btn btn-ghost" type="button" data-resume-preview>Preview Resume <svg><use href="#i-eye"/></svg></button>
@@ -1017,90 +943,6 @@ a.c-value:hover{color:var(--accent)}
       <div class="wd-dots" id="wdDots"></div>
     </aside>
   </div>
-</section>
-<section class="section container" id="ai">
-  <header class="section-head" data-reveal>
-    <span class="eyebrow mono">AI projects · 2 workflows</span>
-    <h2>Building with <em>AI</em>.</h2>
-    <p class="section-sub">Apart from Flutter, I have worked on Node.js, Next.js, React.js and React Native projects using AI development tools Cursor AI and Antigravity — planned, reviewed and shipped like any other release.</p>
-  </header>
-  <article class="ai-card spot" id="p-aiboard" data-reveal>
-    <div class="ai-grid">
-      <div class="ai-copy">
-        <div class="project-top"><span class="project-idx mono">05</span><span class="tag tag-ai">Cursor AI · Antigravity</span><span class="tag">Web · Node.js · React</span></div>
-        <h3>AI-Assisted Delivery Board</h3>
-        <p class="project-kind">From plain-English task to shipped release</p>
-        <ul class="points">
-          <li>Migrated <b>Ignite Comps from Flutter Web to Next.js</b> end to end, using <b>Cursor AI</b> and checking each page against the live version.</li>
-          <li>Worked on <b>Node.js, Next.js, React.js and React Native</b> projects with AI development tools, beyond my core Flutter work.</li>
-          <li>Every AI-generated change is <b>reviewed, tested and released</b> through the same CI/CD pipeline as hand-written code.</li>
-        </ul>
-        <ul class="chips"><li>Cursor AI</li><li>Antigravity</li><li>Next.js</li><li>Node.js</li><li>React.js</li><li>React Native</li></ul>
-      </div>
-      <div class="sched" id="sched">
-        <div class="sched-head">
-          <p class="mono">Try it · add a task in plain English</p>
-          <span class="sched-status ok" id="schedStatus">0 blockers</span>
-        </div>
-        <div class="sched-rules">
-          <button class="rule" type="button" data-rule="migrate" aria-pressed="false">Migrate a page to Next.js</button>
-          <button class="rule" type="button" data-rule="checkout" aria-pressed="false">Add Razorpay checkout</button>
-          <button class="rule" type="button" data-rule="release" aria-pressed="false">Ship a CI/CD release</button>
-        </div>
-        <div class="sched-grid" id="schedGrid"></div>
-        <div class="sched-log mono" id="schedLog"></div>
-        <div class="sched-fix" id="schedFix" hidden>
-          <span id="schedFixText">Two tasks want the same slot.</span>
-          <button class="btn btn-accent btn-sm" type="button" id="schedFixBtn">Apply fix</button>
-        </div>
-        <p class="sched-note muted">A simplified illustration of how I plan AI-assisted work, not a client product.</p>
-      </div>
-    </div>
-    <ol class="pipeline">
-      <li><b>Prompt</b><small>Task in plain English</small></li>
-      <li><b>Plan</b><small>Pages, APIs, state</small></li>
-      <li><b>Generate</b><small>Cursor AI / Antigravity</small></li>
-      <li><b>Review</b><small>Diff checked line by line</small></li>
-      <li><b>Test</b><small>Builds, flows, edge cases</small></li>
-      <li><b>Ship</b><small>CI/CD to store &amp; web</small></li>
-    </ol>
-  </article>
-  <article class="ai-card spot" id="p-aireel" data-reveal>
-    <div class="ai-grid">
-      <div class="ai-copy">
-        <div class="project-top"><span class="project-idx mono">06</span><span class="tag tag-ai">AI workflow</span><span class="tag">Flutter · Web · Release</span></div>
-        <h3>From Prompt to Production</h3>
-        <p class="project-kind">Written task in, released build out</p>
-        <ul class="points">
-          <li>Break each task into <b>screens, APIs and state</b> before generating anything, so the output fits the existing architecture.</li>
-          <li>Use AI tools for <b>coding, debugging and refactoring</b>, then verify behaviour against the live app.</li>
-        </ul>
-        <ul class="chips"><li>Cursor AI</li><li>Antigravity</li><li>Code review</li><li>GitHub Actions</li><li>CI/CD</li></ul>
-      </div>
-      <div class="reel" aria-hidden="true">
-        <div class="reel-script mono">
-          <b>TASK.md</b>
-          <span class="reel-line l1">Migrate the competitions page to Next.js.</span>
-          <span class="reel-line l2">Keep the same design and entry flow.</span>
-          <span class="reel-line l3">Check it against the live Flutter version.</span>
-        </div>
-        <div class="reel-strip">
-          <div class="frame f1"><span>Web</span></div>
-          <div class="frame f2"><span>App</span></div>
-          <div class="frame f3"><span>Release</span></div>
-        </div>
-        <div class="reel-audio"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="reel-out mono"><span class="play"></span>production_release · live</span>
-      </div>
-    </div>
-    <ol class="pipeline">
-      <li><b>Task</b><small>Plain written brief</small></li>
-      <li><b>Screens</b><small>Split into UI + state</small></li>
-      <li><b>Generate</b><small>AI writes, I direct</small></li>
-      <li><b>Verify</b><small>Against the live app</small></li>
-      <li><b>Release</b><small>Store &amp; web, via CI/CD</small></li>
-    </ol>
-  </article>
 </section>
 <section class="section container" id="experience">
   <header class="section-head" data-reveal>
@@ -1781,82 +1623,6 @@ if(finePointer&&!reduced){
   new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 })();
 
-/* AI delivery board */
-(function(){
-  var gridEl=$("#schedGrid"),logEl=$("#schedLog"),statusEl=$("#schedStatus");
-  var fixEl=$("#schedFix"),fixBtn=$("#schedFixBtn");
-  if(!gridEl)return;
-  var COLS=["Flutter","Web","Release"],ROWS=["9 AM","11 AM","2 PM","4 PM"];
-  var BASE=[["UI","API",""],["State","Auth","Tests"],["Pay","Maps",""],["","",""]];
-  var RULE_CELLS={
-    migrate:{cells:[[0,2,"Next.js"],[3,1,"Pages"]],log:"<b>Migrate a page to Next.js</b> — pages queued for the web column."},
-    checkout:{cells:[[0,2,"Razorpay"],[3,0,"Checkout"]],log:"<b>Add Razorpay checkout</b> — payment flow queued."},
-    release:{cells:[[2,2,"CI/CD"],[3,2,"Store"]],log:"<b>Ship a CI/CD release</b> — pipeline slots booked."}
-  };
-  var active={},fixed=false;
-  function compute(){
-    var grid=BASE.map(function(r){return r.slice()}),conflict=null;
-    Object.keys(active).forEach(function(name){
-      if(!active[name])return;
-      RULE_CELLS[name].cells.forEach(function(cell){
-        var r=cell[0],c=cell[1],label=cell[2];
-        if(grid[r][c]&&grid[r][c]!==label){
-          if(fixed&&name==="checkout"&&r===0&&c===2){grid[1][2]="Razorpay";return}
-          conflict={r:r,c:c,a:grid[r][c],b:label};
-          grid[r][c]="⚠ "+grid[r][c]+" / "+label;
-        }else grid[r][c]=label;
-      });
-    });
-    return {grid:grid,conflict:conflict};
-  }
-  function render(lines){
-    var res=compute();
-    var html="<span></span>"+COLS.map(function(c){return '<span class="hd">'+c+"</span>"}).join("");
-    res.grid.forEach(function(row,r){
-      html+='<span class="sl">'+ROWS[r]+"</span>";
-      row.forEach(function(cell,c){
-        var isBase=BASE[r][c]===cell&&cell!=="";
-        var cls=cell?(cell.indexOf("⚠")===0?"cell bad pop":(isBase?"cell m":"cell m pop")):"cell";
-        html+='<span class="'+cls+'" style="--d:'+((r*3+c)*45)+'ms">'+(cell||"·")+"</span>";
-      });
-    });
-    gridEl.innerHTML=html;
-    var blockers=res.conflict?1:0;
-    statusEl.textContent=blockers+" blocker"+(blockers===1?"":"s");
-    statusEl.className="sched-status "+(blockers?"bad":"ok");
-    fixEl.hidden=!res.conflict;
-    if(res.conflict)$("#schedFixText").textContent=res.conflict.a+" and "+res.conflict.b+" want the same slot ("+ROWS[res.conflict.r]+" · "+COLS[res.conflict.c]+").";
-    logEl.innerHTML=lines.map(function(l,i){return '<p class="lg" style="--d:'+(i*90)+'ms">'+l+"</p>"}).join("");
-  }
-  function linesFor(action){
-    var lines=["› ready · <b>Flutter · Web · Release</b>"];
-    Object.keys(active).forEach(function(name){
-      if(active[name])lines.push("  "+RULE_CELLS[name].log);
-    });
-    if(action)lines.push(action);
-    var res=compute();
-    lines.push(res.conflict
-      ? 'plan <span class="acc">1 blocker</span> · apply the fix to re-slot the task.'
-      : 'plan <span class="okc">0 blockers</span> · reviewed, tested, ready to ship.');
-    return lines;
-  }
-  $$(".rule").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var name=btn.dataset.rule;
-      active[name]=!active[name];
-      btn.setAttribute("aria-pressed",String(!!active[name]));
-      if(!active.migrate||!active.checkout)fixed=false;
-      render(linesFor());
-    });
-  });
-  fixBtn.addEventListener("click",function(){
-    fixed=true;
-    render(linesFor('fix applied · <b>Razorpay</b> moved to 11 AM · Release.'));
-    toast("Blocker fixed — plan is clear");
-  });
-  render(["› ready · <b>Flutter · Web · Release</b>","  Add a task above and watch the plan change.",'plan <span class="okc">0 blockers</span> · reviewed, tested, ready to ship.']);
-})();
-
 /* Skills explorer */
 (function(){
   var P={
@@ -1866,8 +1632,7 @@ if(finePointer&&!reduced){
     offto:["Offto","Travel & social platform · Google Play & App Store","#p-offto","var(--flutter)"],
     crescentek:["Crescentek","Flutter Developer · Feb 2024 – Dec 2026","#experience","var(--accent)"],
     dotpitch:["DotPitch Technologies","Android → Flutter · Sep 2022 – Feb 2024","#experience","var(--flutter)"],
-    prognostic:["Prognostic Infotech","Android Developer (Java) · May 2021 – Sep 2022","#experience","var(--maui)"],
-    ai:["AI projects","Cursor AI · Antigravity workflows","#ai","var(--ai)"]
+    prognostic:["Prognostic Infotech","Android Developer (Java) · May 2021 – Sep 2022","#experience","var(--maui)"]
   };
   function proof(){return Array.prototype.slice.call(arguments).map(function(k){return P[k]})}
   var GROUPS=[
@@ -1902,16 +1667,16 @@ if(finePointer&&!reduced){
       ["Push Notifications","Firebase push notifications across Flutter and Android apps.",proof("crescentek","dotpitch","prognostic")]
     ]],
     ["Also worked with — using AI tools",[
-      ["Next.js","Migrated Ignite Comps from Flutter Web to Next.js end to end, using Cursor AI.",proof("ignite","ai")],
-      ["Node.js","Projects beyond Flutter, worked on with Cursor AI and Antigravity.",proof("ai","crescentek")],
-      ["React.js","Web projects beyond Flutter, using AI development tools.",proof("ai","crescentek")],
-      ["React Native","Mobile projects beyond Flutter, using AI development tools.",proof("ai","crescentek")],
-      ["Cursor AI","AI development tool used for the Ignite Comps migration and beyond-Flutter projects.",proof("ignite","ai")],
-      ["Antigravity","AI development tool used on Node.js, Next.js, React.js and React Native projects.",proof("ai","crescentek")]
+      ["Next.js","Migrated Ignite Comps from Flutter Web to Next.js end to end, using Cursor AI.",proof("ignite")],
+      ["Node.js","Projects beyond Flutter, worked on with Cursor AI and Antigravity.",proof("crescentek")],
+      ["React.js","Web projects beyond Flutter, using AI development tools.",proof("crescentek")],
+      ["React Native","Mobile projects beyond Flutter, using AI development tools.",proof("crescentek")],
+      ["Cursor AI","AI development tool used for the Ignite Comps migration and beyond-Flutter projects.",proof("ignite")],
+      ["Antigravity","AI development tool used on Node.js, Next.js, React.js and React Native projects.",proof("crescentek")]
     ]],
     ["Tools & release",[
       ["Git · GitHub","Version control and collaboration on every project.",proof("crescentek","ignite")],
-      ["GitHub Actions","CI/CD pipelines set up for reliable releases at Crescentek.",proof("crescentek","ai")],
+      ["GitHub Actions","CI/CD pipelines set up for reliable releases at Crescentek.",proof("crescentek")],
       ["CI/CD","Automated build and release pipelines.",proof("crescentek")],
       ["Crashlytics","Crash monitoring in production apps, native Android to Flutter.",proof("crescentek","prognostic")],
       ["Play Store & App Store releases","EcoFuel and Offto are live on the Google Play Store, and Offto is also live on the Apple App Store, released end to end.",proof("ecofuel","offto")]
@@ -2035,7 +1800,7 @@ if(finePointer&&!reduced){
         if(e.isIntersecting)activate(e.target.id==="highlights"?"skills":e.target.id);
       });
     },{rootMargin:"-40% 0px -55% 0px"});
-    ["top","about","work","ai","experience","skills","highlights","contact"].forEach(function(id){
+    ["top","about","work","experience","skills","highlights","contact"].forEach(function(id){
       var s=document.getElementById(id);if(s)sio.observe(s);
     });
   }
@@ -2073,7 +1838,7 @@ if(finePointer&&!reduced){
     });
   },{passive:true});
   document.addEventListener("pointerover",function(e){
-    cur.classList.toggle("hover",!!(e.target.closest&&e.target.closest("a,button,input,.skill,.rule")));
+    cur.classList.toggle("hover",!!(e.target.closest&&e.target.closest("a,button,input,.skill")));
   });
   document.documentElement.addEventListener("pointerleave",function(){cur.classList.remove("on")});
 }else if(!reduced){
@@ -2189,8 +1954,7 @@ if(finePointer&&!reduced){
 (function(){
   var cmdk=$("#cmdk"),input=$("#cmdInput"),list=$("#cmdList"),sel=0,items=[];
   var COMMANDS=[
-    ["Go to","About","#about","i-user"],["Go to","Projects","#work","i-grid"],["Go to","AI projects","#ai","i-star"],
-    ["Go to","Experience","#experience","i-doc"],["Go to","Skills","#skills","i-layers"],["Go to","Highlights","#highlights","i-trophy"],
+    ["Go to","About","#about","i-user"],["Go to","Projects","#work","i-grid"],["Go to","Experience","#experience","i-doc"],["Go to","Skills","#skills","i-layers"],["Go to","Highlights","#highlights","i-trophy"],
     ["Go to","Contact","#contact","i-mail"],
     ["Projects","Ignite Comps — Online competition platform","#p-ignite","i-globe"],
     ["Projects","EcoFuel — EV charging app","#p-ecofuel","i-device"],
